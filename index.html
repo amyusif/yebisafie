@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Hotel - Experience Luxury Redefined</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #D4AF37;
+            --neutral-color: #F8F6F0;
+            --accent-color: #5D8A8A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(44, 62, 80, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('resources/hero-hotel.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Booking Widget */
+        .booking-widget {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: end;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .form-input {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--secondary-color);
+            background: white;
+            color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .counter-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Room Cards */
+        .room-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .room-card.selected {
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .room-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .room-info {
+            padding: 1.5rem;
+        }
+        
+        .room-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        /* Amenities Grid */
+        .amenity-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .amenity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .amenity-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        /* Testimonials */
+        .testimonial {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .stars {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1001;
+            transform: translateX(300px);
+        }
+        
+        .notification-success {
+            background: #10b981;
+        }
+        
+        .notification-error {
+            background: #ef4444;
+        }
+        
+        .notification-info {
+            background: var(--accent-color);
+        }
+        
+        /* Booking Confirmation Modal */
+        .booking-confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .booking-form {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .hero-content {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-bold text-primary-color">Luxe Hotel</h1>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="rooms.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Rooms</a>
+                        <a href="amenities.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Amenities</a>
+                        <a href="booking.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Booking</a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <a href="booking.html" class="btn-primary">Book Now</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="mobile-menu-btn text-primary-color hover:text-secondary-color">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="mobile-menu hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="index.html" class="block px-3 py-2 text-primary-color hover:text-secondary-color">Home</a>
+                <a href="rooms.html" class="block px-3 py-2 text-primary-color hover:text-secondary-color">Rooms</a>
+                <a href="amenities.html" class="block px-3 py-2 text-primary-color hover:text-secondary-color">Amenities</a>
+                <a href="booking.html" class="block px-3 py-2 text-primary-color hover:text-secondary-color">Booking</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title font-display"></h1>
+            <p class="hero-subtitle">Discover unparalleled luxury and exceptional service in the heart of the city</p>
+            
+            <!-- Quick Booking Widget -->
+            <div class="booking-widget">
+                <form class="booking-form" id="quick-booking-form">
+                    <div class="form-group">
+                        <label class="form-label">Check-in Date</label>
+                        <input type="date" class="form-input" id="checkin" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Check-out Date</label>
+                        <input type="date" class="form-input" id="checkout" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Guests</label>
+                        <div class="guest-counter">
+                            <button type="button" class="counter-btn decrease-guests">-</button>
+                            <span id="guest-count" class="px-4 py-2 font-semibold">2</span>
+                            <button type="button" class="counter-btn increase-guests">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Room Type</label>
+                        <select class="form-input room-selector" required>
+                            <option value="standard">Standard Room</option>
+                            <option value="deluxe">Deluxe Room</option>
+                            <option value="suite">Executive Suite</option>
+                            <option value="presidential">Presidential Suite</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn-primary w-full">Check Availability</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hotel Overview -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-animate fade-in-up">
+                <h2 class="font-display text-4xl font-bold mb-6">Welcome to Luxe Hotel</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Nestled in the heart of the city's most prestigious district, Luxe Hotel offers an unparalleled blend of contemporary elegance and timeless sophistication. From our meticulously designed accommodations to our world-class amenities, every detail is crafted to exceed your expectations.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center scroll-animate fade-in-up">
+                    <div class="w-16 h-16 bg-secondary-color rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">🏆</span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Award-Winning Service</h3>
+                    <p class="text-gray-600">Recognized globally for exceptional hospitality and personalized service excellence.</p>
+                </div>
+                
+                <div class="text-center scroll-animate fade-in-up">
+                    <div class="w-16 h-16 bg-secondary-color rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">📍</span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Prime Location</h3>
+                    <p class="text-gray-600">Conveniently located near major attractions, business districts, and transportation hubs.</p>
+                </div>
+                
+                <div class="text-center scroll-animate fade-in-up">
+                    <div class="w-16 h-16 bg-secondary-color rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">✨</span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Luxury Amenities</h3>
+                    <p class="text-gray-600">Indulge in our spa, fine dining restaurants, and state-of-the-art fitness facilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Rooms -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate fade-in-up">
+                <h2 class="font-display text-4xl font-bold mb-6">Featured Accommodations</h2>
+                <p class="text-xl text-gray-600">Choose from our carefully curated selection of luxury rooms and suites</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="room-card scroll-animate fade-in-up" data-room-type="standard">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Standard Room" class="room-image">
+                    <div class="room-info">
+                        <h3 class="font-display text-xl font-semibold mb-2">Standard Room</h3>
+                        <p class="text-gray-600 mb-4">Comfortable and elegant, perfect for business or leisure travel.</p>
+                        <div class="room-price">$189/night</div>
+                        <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="room-card scroll-animate fade-in-up" data-room-type="deluxe">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Deluxe Room" class="room-image">
+                    <div class="room-info">
+                        <h3 class="font-display text-xl font-semibold mb-2">Deluxe Room</h3>
+                        <p class="text-gray-600 mb-4">Spacious luxury with premium amenities and stunning city views.</p>
+                        <div class="room-price">$289/night</div>
+                        <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="room-card scroll-animate fade-in-up" data-room-type="suite">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Executive Suite" class="room-image">
+                    <div class="room-info">
+                        <h3 class="font-display text-xl font-semibold mb-2">Executive Suite</h3>
+                        <p class="text-gray-600 mb-4">Separate living area with enhanced amenities for extended stays.</p>
+                        <div class="room-price">$459/night</div>
+                        <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="room-card scroll-animate fade-in-up" data-room-type="presidential">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Presidential Suite" class="room-image">
+                    <div class="room-info">
+                        <h3 class="font-display text-xl font-semibold mb-2">Presidential Suite</h3>
+                        <p class="text-gray-600 mb-4">Ultimate luxury with multiple rooms and personalized service.</p>
+                        <div class="room-price">$899/night</div>
+                        <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Amenities Highlights -->
+    <section class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate fade-in-up">
+                <h2 class="font-display text-4xl font-bold mb-6">Hotel Amenities</h2>
+                <p class="text-xl text-gray-600">Discover our world-class facilities and services</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="amenity-card scroll-animate fade-in-up">
+                    <div class="amenity-icon">
+                        <span>🏊</span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Infinity Pool</h3>
+                    <p class="text-gray-600">Rooftop pool with panoramic city views and poolside service.</p>
+                </div>
+                
+                <div class="amenity-card scroll-animate fade-in-up">
+                    <div class="amenity-icon">
+                        <span>💆</span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Spa & Wellness</h3>
+                    <p class="text-gray-600">Full-service spa offering massages, facials, and wellness treatments.</p>
+                </div>
+                
+                <div class="amenity-card scroll-animate fade-in-up">
+                    <div class="amenity-icon">
+                        <span>🏋️</span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Fitness Center</h3>
+                    <p class="text-gray-600">State-of-the-art gym with personal trainers and fitness classes.</p>
+                </div>
+                
+                <div class="amenity-card scroll-animate fade-in-up">
+                    <div class="amenity-icon">
+                        <span>🍽️</span>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Fine Dining</h3>
+                    <p class="text-gray-600">Multiple restaurants featuring award-winning chefs and cuisine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Guest Testimonials -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate fade-in-up">
+                <h2 class="font-display text-4xl font-bold mb-6">What Our Guests Say</h2>
+                <p class="text-xl text-gray-600">Hear from those who have experienced our exceptional hospitality</p>
+            </div>
+            
+            <div class="testimonial-carousel">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Absolutely exceptional service and breathtaking accommodations. The attention to detail and personalized service made our stay unforgettable. Highly recommend for both business and leisure travel."</p>
+                    <p class="testimonial-author">- Sarah Johnson, Business Traveler</p>
+                </div>
+                
+                <div class="testimonial" style="display: none;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The spa treatments were divine, and the rooftop pool offered stunning city views. Every staff member went above and beyond to ensure our comfort. We'll definitely be returning!"</p>
+                    <p class="testimonial-author">- Michael Chen, Leisure Traveler</p>
+                </div>
+                
+                <div class="testimonial" style="display: none;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Perfect location for our conference with state-of-the-art meeting facilities. The catering was outstanding, and the accommodations exceeded our expectations. A truly five-star experience."</p>
+                    <p class="testimonial-author">- Emily Rodriguez, Event Organizer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Location & Contact -->
+    <section class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-animate fade-in-up">
+                    <h2 class="font-display text-4xl font-bold mb-6">Visit Us</h2>
+                    <p class="text-xl text-gray-600 mb-8">Located in the heart of the city's most prestigious district, with easy access to major attractions, business centers, and transportation hubs.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary-color rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white">📍</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Address</h3>
+                                <p class="text-gray-600">123 Luxury Avenue, Downtown District, City 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary-color rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white">📞</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Phone</h3>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary-color rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white">✉️</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Email</h3>
+                                <p class="text-gray-600">reservations@luxehotel.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-animate fade-in-up">
+                    <div class="bg-gray-200 rounded-16 h-96 flex items-center justify-center">
+                        <p class="text-gray-500 text-lg">Interactive Map Coming Soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="font-display text-xl font-semibold mb-4">Luxe Hotel</h3>
+                    <p class="text-gray-300 mb-4">Experience luxury redefined with our exceptional accommodations and world-class service.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-secondary-color">Facebook</a>
+                        <a href="#" class="text-gray-300 hover:text-secondary-color">Instagram</a>
+                        <a href="#" class="text-gray-300 hover:text-secondary-color">Twitter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="font-display text-xl font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="rooms.html" class="text-gray-300 hover:text-secondary-color">Rooms & Suites</a></li>
+                        <li><a href="amenities.html" class="text-gray-300 hover:text-secondary-color">Amenities</a></li>
+                        <li><a href="booking.html" class="text-gray-300 hover:text-secondary-color">Book Now</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary-color">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="font-display text-xl font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-secondary-color">Spa & Wellness</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary-color">Dining</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary-color">Meetings & Events</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary-color">Concierge</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="font-display text-xl font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-300 mb-4">Subscribe to receive exclusive offers and updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 rounded-l-lg text-primary-color">
+                        <button class="bg-secondary-color text-white px-4 py-2 rounded-r-lg hover:bg-yellow-600 transition-colors">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="text-gray-300">&copy; 2024 Luxe Hotel. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>

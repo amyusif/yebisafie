@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Suites - Luxe Hotel</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #D4AF37;
+            --neutral-color: #F8F6F0;
+            --accent-color: #5D8A8A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(248, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(44, 62, 80, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            padding: 2rem 0;
+        }
+        
+        /* Room Filter */
+        .room-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Room Grid */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .room-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            position: relative;
+        }
+        
+        .room-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .room-info {
+            padding: 2rem;
+        }
+        
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .room-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .room-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .room-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .room-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #555;
+        }
+        
+        .feature-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--secondary-color);
+        }
+        
+        /* Room Modal */
+        .room-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            z-index: 10;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .modal-info {
+            padding: 2rem;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Room Comparison */
+        .comparison-section {
+            margin-top: 4rem;
+            padding: 3rem 0;
+            background: white;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .comparison-table th {
+            background: var(--neutral-color);
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Image Gallery */
+        .image-gallery {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-gallery:hover .gallery-image {
+            transform: scale(1.05);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .room-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="font-display text-2xl font-bold text-primary-color">Luxe Hotel</h1>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="rooms.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Rooms</a>
+                        <a href="amenities.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Amenities</a>
+                        <a href="booking.html" class="nav-link text-primary-color hover:text-secondary-color px-3 py-2 text-sm font-medium">Booking</a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <a href="booking.html" class="btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Page Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl font-bold mb-4">Rooms & Suites</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover our collection of elegantly appointed accommodations, each designed to provide the perfect blend of luxury, comfort, and modern amenities for an unforgettable stay.
+                </p>
+            </div>
+            
+            <!-- Room Filter -->
+            <div class="room-filter">
+                <button class="filter-btn active" data-filter="all">All Rooms</button>
+                <button class="filter-btn" data-filter="standard">Standard</button>
+                <button class="filter-btn" data-filter="deluxe">Deluxe</button>
+                <button class="filter-btn" data-filter="suite">Suites</button>
+                <button class="filter-btn" data-filter="presidential">Presidential</button>
+            </div>
+            
+            <!-- Rooms Grid -->
+            <div class="rooms-grid" id="rooms-grid">
+                <!-- Standard Room -->
+                <div class="room-card" data-category="standard" data-room="standard">
+                    <div class="image-gallery">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Standard Room" class="gallery-image">
+                        <div class="room-badge">Most Popular</div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title font-display">Standard Room</h3>
+                                <p class="text-gray-600">25-30 m² • City View</p>
+                            </div>
+                            <div class="room-price">$189/night</div>
+                        </div>
+                        <p class="room-description">
+                            Our comfortable Standard Rooms offer a perfect blend of elegance and functionality. Featuring premium furnishings and modern amenities, these rooms provide a serene retreat for both business and leisure travelers.
+                        </p>
+                        <div class="room-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Queen or King Bed</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Work Desk</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>High-Speed Wi-Fi</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Smart TV</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Mini Refrigerator</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Coffee Maker</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-primary flex-1" onclick="bookRoom('standard')">Book Now</button>
+                            <button class="btn-secondary" onclick="viewRoomDetails('standard')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Deluxe Room -->
+                <div class="room-card" data-category="deluxe" data-room="deluxe">
+                    <div class="image-gallery">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Deluxe Room" class="gallery-image">
+                        <div class="room-badge">Premium</div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title font-display">Deluxe Room</h3>
+                                <p class="text-gray-600">35-45 m² • Panoramic City View</p>
+                            </div>
+                            <div class="room-price">$289/night</div>
+                        </div>
+                        <p class="room-description">
+                            Experience enhanced luxury in our Deluxe Rooms, featuring spacious layouts and breathtaking city views. These rooms offer premium amenities and sophisticated design elements for an elevated stay experience.
+                        </p>
+                        <div class="room-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>King Bed with Premium Linens</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Separate Seating Area</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Nespresso Coffee Machine</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>55" 4K Smart TV</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Enhanced Bathroom Amenities</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Balcony Access</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-primary flex-1" onclick="bookRoom('deluxe')">Book Now</button>
+                            <button class="btn-secondary" onclick="viewRoomDetails('deluxe')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Executive Suite -->
+                <div class="room-card" data-category="suite" data-room="suite">
+                    <div class="image-gallery">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Executive Suite" class="gallery-image">
+                        <div class="room-badge">Luxury</div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title font-display">Executive Suite</h3>
+                                <p class="text-gray-600">60-80 m² • Separate Living Area</p>
+                            </div>
+                            <div class="room-price">$459/night</div>
+                        </div>
+                        <p class="room-description">
+                            Our Executive Suites offer the ultimate in luxury and space, featuring separate living and sleeping areas. Perfect for extended stays or those who desire extra room to work, relax, and entertain in style.
+                        </p>
+                        <div class="room-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Separate Living Room</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Dining Area</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>King Bed + Sofa Bed</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Premium Bathroom with Soaking Tub</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Executive Lounge Access</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Complimentary Breakfast</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-primary flex-1" onclick="bookRoom('suite')">Book Now</button>
+                            <button class="btn-secondary" onclick="viewRoomDetails('suite')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Presidential Suite -->
+                <div class="room-card" data-category="presidential" data-room="presidential">
+                    <div class="image-gallery">
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Presidential Suite" class="gallery-image">
+                        <div class="room-badge">Ultimate Luxury</div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-header">
+                            <div>
+                                <h3 class="room-title font-display">Presidential Suite</h3>
+                                <p class="text-gray-600">120+ m² • Multiple Rooms</p>
+                            </div>
+                            <div class="room-price">$899/night</div>
+                        </div>
+                        <p class="room-description">
+                            The pinnacle of luxury accommodation, our Presidential Suite offers unparalleled elegance and space. Featuring multiple rooms, premium amenities, and personalized butler service, this suite is designed for the most discerning guests.
+                        </p>
+                        <div class="room-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Master Bedroom + Guest Room</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Private Dining Room</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Living Room & Study</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Master Bathroom with Jacuzzi</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Butler Service</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Private Terrace</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="btn-primary flex-1" onclick="bookRoom('presidential')">Book Now</button>
+                            <button class="btn-secondary" onclick="viewRoomDetails('presidential')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Room Comparison Section -->
+            <section class="comparison-section">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center mb-8">
+                        <h2 class="font-display text-3xl font-bold mb-4">Room Comparison</h2>
+                        <p class="text-xl text-gray-600">Compare features across all our room types</p>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Features</th>
+                                    <th>Standard</th>
+                                    <th>Deluxe</th>
+                                    <th>Executive Suite</th>
+                                    <th>Presidential Suite</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Size</strong></td>
+                                    <td>25-30 m²</td>
+                                    <td>35-45 m²</td>
+                                    <td>60-80 m²</td>
+                                    <td>120+ m²</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bed Type</strong></td>
+                                    <td>Queen/King</td>
+                                    <td>King</td>
+                                    <td>King + Sofa Bed</td>
+                                    <td>King + Guest Room</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>View</strong></td>
+                                    <td>City View</td>
+                                    <td>Panoramic City View</td>
+                                    <td>Premium City View</td>
+                                    <td>360° City View</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Living Area</strong></td>
+                                    <td>✗</td>
+                                    <td>Seating Area</td>
+                                    <td>Separate Living Room</td>
+                                    <td>Multiple Living Areas</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bathroom</strong></td>
+                                    <td>Standard</td>
+                                    <td>Enhanced Amenities</td>
+                                    <td>Soaking Tub</td>
+                                    <td>Jacuzzi + Guest Bath</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Coffee Machine</strong></td>
+                                    <td>Standard</td>
+                                    <td>Nespresso</td>
+                                    <td>Nespresso</td>
+                                    <td>Premium Coffee Station</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TV Size</strong></td>
+                                    <td>43" Smart TV</td>
+                                    <td>55" 4K Smart TV</td>
+                                    <td>65" 4K Smart TV</td>
+                                    <td>Multiple Premium TVs</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lounge Access</strong></td>
+                                    <td>✗</td>
+                                    <td>✗</td>
+                                    <td>✓</td>
+                                    <td>✓ Premium</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Butler Service</strong></td>
+                                    <td>✗</td>
+                                    <td>✗</td>
+                                    <td>✗</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Price/Night</strong></td>
+                                    <td>$189</td>
+                                    <td>$289</td>
+                                    <td>$459</td>
+                                    <td>$899</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Room Details Modal -->
+    <div class="room-modal" id="room-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRoomModal()">&times;</button>
+            <img id="modal-image" src="" alt="" class="modal-image">
+            <div class="modal-info">
+                <h2 id="modal-title" class="modal-title font-display"></h2>
+                <div id="modal-price" class="modal-price"></div>
+                <div id="modal-description"></div>
+                <div id="modal-features"></div>
+                <div class="flex gap-3 mt-6">
+                    <button class="btn-primary" onclick="bookModalRoom()">Book This Room</button>
+                    <button class="btn-secondary" onclick="closeRoomModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Room data
+        const roomData = {
+            standard: {
+                title: 'Standard Room',
+                price: '$189/night',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg',
+                description: 'Our comfortable Standard Rooms offer a perfect blend of elegance and functionality. Featuring premium furnishings and modern amenities, these rooms provide a serene retreat for both business and leisure travelers. Each room is thoughtfully designed with your comfort in mind, offering a peaceful sanctuary after a busy day.',
+                features: [
+                    '25-30 m² living space with city view',
+                    'Choice of Queen or King bed with premium linens',
+                    'Spacious work desk with ergonomic chair',
+                    'High-speed Wi-Fi throughout',
+                    '43" Smart TV with international channels',
+                    'Mini refrigerator and coffee maker',
+                    'Private bathroom with rain shower',
+                    'In-room safe and ironing facilities',
+                    '24-hour room service available',
+                    'Complimentary toiletries and bathrobes'
+                ]
+            },
+            deluxe: {
+                title: 'Deluxe Room',
+                price: '$289/night',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg',
+                description: 'Experience enhanced luxury in our Deluxe Rooms, featuring spacious layouts and breathtaking city views. These rooms offer premium amenities and sophisticated design elements for an elevated stay experience. Enjoy the perfect combination of comfort and style with enhanced services and exclusive access.',
+                features: [
+                    '35-45 m² with panoramic city views',
+                    'King bed with premium mattress and linens',
+                    'Separate seating area with sofa and coffee table',
+                    'Nespresso coffee machine with premium capsules',
+                    '55" 4K Smart TV with streaming services',
+                    'Enhanced bathroom with luxury toiletries',
+                    'Balcony access with outdoor seating',
+                    'Complimentary breakfast included',
+                    'Priority room service and concierge',
+                    'Evening turndown service'
+                ]
+            },
+            suite: {
+                title: 'Executive Suite',
+                price: '$459/night',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg',
+                description: 'Our Executive Suites offer the ultimate in luxury and space, featuring separate living and sleeping areas. Perfect for extended stays or those who desire extra room to work, relax, and entertain in style. Experience the pinnacle of comfort with exclusive access to our Executive Lounge and premium services.',
+                features: [
+                    '60-80 m² with separate living room and bedroom',
+                    'King bed plus comfortable sofa bed',
+                    'Private dining area for 4 guests',
+                    'Premium bathroom with soaking tub and separate shower',
+                    '65" 4K Smart TV in living area, 55" in bedroom',
+                    'Fully stocked minibar and coffee station',
+                    'Executive Lounge access with complimentary refreshments',
+                    'Complimentary breakfast and evening cocktails',
+                    'Priority check-in and late checkout',
+                    'Dedicated concierge service'
+                ]
+            },
+            presidential: {
+                title: 'Presidential Suite',
+                price: '$899/night',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg',
+                description: 'The pinnacle of luxury accommodation, our Presidential Suite offers unparalleled elegance and space. Featuring multiple rooms, premium amenities, and personalized butler service, this suite is designed for the most discerning guests. Experience the ultimate in luxury with exclusive services and breathtaking views.',
+                features: [
+                    '120+ m² with master bedroom and guest room',
+                    'Private dining room for 8 guests',
+                    'Multiple living areas and private study',
+                    'Master bathroom with Jacuzzi and guest bathroom',
+                    'Premium coffee station and wine refrigerator',
+                    'Multiple premium TVs with international channels',
+                    '24/7 butler and concierge service',
+                    'Private terrace with stunning city views',
+                    'Complimentary airport transfers',
+                    'Exclusive access to all hotel facilities'
+                ]
+            }
+        };
+        
+        // Initialize rooms page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupRoomFilter();
+            setupRoomCards();
+        });
+        
+        function setupRoomFilter() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const roomCards = document.querySelectorAll('.room-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active filter button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    // Filter room cards
+                    roomCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'block';
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                translateY: [20, 0],
+                                duration: 500,
+                                easing: 'easeOutQuart'
+                            });
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+        
+        function setupRoomCards() {
+            const roomCards = document.querySelectorAll('.room-card');
+            
+            roomCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Don't trigger modal if clicking on buttons
+                    if (e.target.tagName === 'BUTTON') return;
+                    
+                    const roomType = this.dataset.room;
+                    viewRoomDetails(roomType);
+                });
+            });
+        }
+        
+        function viewRoomDetails(roomType) {
+            const room = roomData[roomType];
+            if (!room) return;
+            
+            // Populate modal content
+            document.getElementById('modal-image').src = room.image;
+            document.getElementById('modal-image').alt = room.title;
+            document.getElementById('modal-title').textContent = room.title;
+            document.getElementById('modal-price').textContent = room.price;
+            document.getElementById('modal-description').innerHTML = `<p class="mb-4">${room.description}</p>`;
+            
+            // Populate features
+            const featuresHtml = room.features.map(feature => 
+                `<div class="feature-item mb-2">
+                    <span class="feature-icon mr-2">✓</span>
+                    <span>${feature}</span>
+                </div>`
+            ).join('');
+            
+            document.getElementById('modal-features').innerHTML = `
+                <div class="mt-4">
+                    <h4 class="font-semibold mb-2">Room Features:</h4>
+                    ${featuresHtml}
+                </div>
+            `;
+            
+            // Store current room type for booking
+            document.getElementById('room-modal').dataset.currentRoom = roomType;
+            
+            // Show modal
+            const modal = document.getElementById('room-modal');
+            modal.style.display = 'flex';
+            
+            // Animate modal appearance
+            anime({
+                targets: modal,
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuart'
+            });
+            
+            anime({
+                targets: '.modal-content',
+                scale: [0.8, 1],
+                opacity: [0, 1],
+                duration: 300,
+                delay: 100,
+                easing: 'easeOutQuart'
+            });
+        }
+        
+        function closeRoomModal() {
+            const modal = document.getElementById('room-modal');
+            
+            anime({
+                targets: modal,
+                opacity: [1, 0],
+                duration: 300,
+                easing: 'easeInQuart',
+                complete: () => {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+        
+        function bookRoom(roomType) {
+            // Store room selection in localStorage
+            localStorage.setItem('selectedRoom', roomType);
+            
+            // Navigate to booking page
+            window.location.href = 'booking.html';
+        }
+        
+        function bookModalRoom() {
+            const modal = document.getElementById('room-modal');
+            const roomType = modal.dataset.currentRoom;
+            bookRoom(roomType);
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('room-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRoomModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeRoomModal();
+            }
+        });
+    </script>
+</body>
+</html>
