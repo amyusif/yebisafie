@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luxe Hotel - Experience Luxury Redefined</title>
+    <title>Ye Bisa Fie - Experience Luxury Redefined</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -85,13 +85,15 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            padding: 80px 0 40px;
         }
         
         .hero-content {
             text-align: center;
             color: white;
-            max-width: 800px;
+            max-width: 900px;
             padding: 0 2rem;
+            width: 100%;
         }
         
         .hero-title {
@@ -99,12 +101,14 @@
             font-weight: 600;
             margin-bottom: 1rem;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.2;
         }
         
         .hero-subtitle {
             font-size: 1.25rem;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             opacity: 0.9;
+            line-height: 1.5;
         }
         
         /* Booking Widget */
@@ -117,6 +121,7 @@
             max-width: 900px;
             margin-left: auto;
             margin-right: auto;
+            width: 100%;
         }
         
         .booking-form {
@@ -135,6 +140,7 @@
             font-weight: 500;
             margin-bottom: 0.5rem;
             color: var(--primary-color);
+            font-size: 0.875rem;
         }
         
         .form-input {
@@ -143,6 +149,13 @@
             border-radius: 8px;
             font-size: 1rem;
             transition: border-color 0.3s ease;
+            color: var(--primary-color);
+            background-color: white;
+            width: 100%;
+        }
+        
+        .form-input::placeholder {
+            color: #9ca3af;
         }
         
         .form-input:focus {
@@ -150,15 +163,38 @@
             border-color: var(--secondary-color);
         }
         
+        .form-input[type="date"] {
+            color: var(--primary-color);
+        }
+        
+        .form-input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+        }
+        
+        select.form-input {
+            color: var(--primary-color);
+            background-color: white;
+            cursor: pointer;
+        }
+        
         .guest-counter {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 1rem;
+        }
+        
+        .guest-counter span {
+            color: var(--primary-color);
+            font-size: 1rem;
+            min-width: 2rem;
+            text-align: center;
         }
         
         .counter-btn {
             width: 40px;
             height: 40px;
+            min-width: 40px;
             border: 2px solid var(--secondary-color);
             background: white;
             color: var(--secondary-color);
@@ -168,11 +204,18 @@
             justify-content: center;
             cursor: pointer;
             transition: all 0.3s ease;
+            font-size: 1.25rem;
+            font-weight: 600;
+            flex-shrink: 0;
         }
         
         .counter-btn:hover {
             background: var(--secondary-color);
             color: white;
+        }
+        
+        .counter-btn:active {
+            transform: scale(0.95);
         }
         
         .btn-primary {
@@ -187,11 +230,17 @@
             transition: all 0.3s ease;
             text-decoration: none;
             display: inline-block;
+            width: 100%;
+            text-align: center;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
         }
         
         /* Room Cards */
@@ -202,6 +251,9 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             transition: all 0.3s ease;
             cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
         
         .room-card:hover {
@@ -215,18 +267,39 @@
         
         .room-image {
             width: 100%;
-            height: 200px;
+            height: 220px;
             object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .room-card:hover .room-image {
+            transform: scale(1.05);
         }
         
         .room-info {
-            padding: 1.5rem;
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .room-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .room-info p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex: 1;
         }
         
         .room-price {
-            font-size: 1.5rem;
+            font-size: 1.75rem;
             font-weight: 700;
             color: var(--secondary-color);
+            margin-bottom: 1.5rem;
         }
         
         /* Amenities Grid */
@@ -396,6 +469,15 @@
                 font-size: 2.5rem;
             }
             
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .booking-widget {
+                padding: 1.5rem;
+                margin-top: 1.5rem;
+            }
+            
             .booking-form {
                 grid-template-columns: 1fr;
                 gap: 1rem;
@@ -403,6 +485,61 @@
             
             .hero-content {
                 padding: 0 1rem;
+            }
+            
+            .form-group {
+                width: 100%;
+            }
+            
+            .guest-counter {
+                justify-content: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .booking-widget {
+                padding: 1rem;
+            }
+            
+            .form-input {
+                font-size: 0.875rem;
+                padding: 0.625rem;
+            }
+            
+            .counter-btn {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Room Cards Responsive */
+        @media (max-width: 1024px) {
+            .room-image {
+                height: 200px;
+            }
+            
+            .room-info {
+                padding: 1.75rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .room-image {
+                height: 200px;
+            }
+            
+            .room-info {
+                padding: 1.5rem;
+            }
+            
+            .room-info h3 {
+                font-size: 1.25rem;
+            }
+            
+            .room-price {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -413,7 +550,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
-                    <h1 class="font-display text-2xl font-bold text-primary-color">Luxe Hotel</h1>
+                    <h1 class="font-display text-2xl font-bold text-primary-color">Ye Bisa Fie</h1>
                 </div>
                 
                 <div class="hidden md:block">
@@ -473,9 +610,9 @@
                     <div class="form-group">
                         <label class="form-label">Guests</label>
                         <div class="guest-counter">
-                            <button type="button" class="counter-btn decrease-guests">-</button>
-                            <span id="guest-count" class="px-4 py-2 font-semibold">2</span>
-                            <button type="button" class="counter-btn increase-guests">+</button>
+                            <button type="button" class="counter-btn decrease-guests" aria-label="Decrease guests">-</button>
+                            <span id="guest-count" class="font-semibold">2</span>
+                            <button type="button" class="counter-btn increase-guests" aria-label="Increase guests">+</button>
                         </div>
                     </div>
                     
@@ -498,12 +635,12 @@
     </section>
     
     <!-- Hotel Overview -->
-    <section class="py-20 px-4">
+    <section class="py-20 px-4" style="margin-top: 0;">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-16 scroll-animate fade-in-up">
-                <h2 class="font-display text-4xl font-bold mb-6">Welcome to Luxe Hotel</h2>
+                <h2 class="font-display text-4xl font-bold mb-6">Welcome to Ye Bisa Fie</h2>
                 <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Nestled in the heart of the city's most prestigious district, Luxe Hotel offers an unparalleled blend of contemporary elegance and timeless sophistication. From our meticulously designed accommodations to our world-class amenities, every detail is crafted to exceed your expectations.
+                    Nestled in the heart of the city's most prestigious district, Ye Bisa Fie offers an unparalleled blend of contemporary elegance and timeless sophistication. From our meticulously designed accommodations to our world-class amenities, every detail is crafted to exceed your expectations.
                 </p>
             </div>
             
@@ -543,13 +680,13 @@
                 <p class="text-xl text-gray-600">Choose from our carefully curated selection of luxury rooms and suites</p>
             </div>
             
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
                 <div class="room-card scroll-animate fade-in-up" data-room-type="standard">
                     <img src="https://kimi-web-img.moonshot.cn/img/cdn.marriottnetwork.com/b212ae5f2fed647b7a4f6f346114951de8e7475b.jpg" alt="Standard Room" class="room-image">
                     <div class="room-info">
                         <h3 class="font-display text-xl font-semibold mb-2">Standard Room</h3>
                         <p class="text-gray-600 mb-4">Comfortable and elegant, perfect for business or leisure travel.</p>
-                        <div class="room-price">$189/night</div>
+                        <div class="room-price">₵189/night</div>
                         <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
                     </div>
                 </div>
@@ -559,7 +696,7 @@
                     <div class="room-info">
                         <h3 class="font-display text-xl font-semibold mb-2">Deluxe Room</h3>
                         <p class="text-gray-600 mb-4">Spacious luxury with premium amenities and stunning city views.</p>
-                        <div class="room-price">$289/night</div>
+                        <div class="room-price">₵289/night</div>
                         <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
                     </div>
                 </div>
@@ -569,7 +706,7 @@
                     <div class="room-info">
                         <h3 class="font-display text-xl font-semibold mb-2">Executive Suite</h3>
                         <p class="text-gray-600 mb-4">Separate living area with enhanced amenities for extended stays.</p>
-                        <div class="room-price">$459/night</div>
+                        <div class="room-price">₵459/night</div>
                         <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
                     </div>
                 </div>
@@ -579,7 +716,7 @@
                     <div class="room-info">
                         <h3 class="font-display text-xl font-semibold mb-2">Presidential Suite</h3>
                         <p class="text-gray-600 mb-4">Ultimate luxury with multiple rooms and personalized service.</p>
-                        <div class="room-price">$899/night</div>
+                        <div class="room-price">₵899/night</div>
                         <button class="btn-primary w-full mt-4" onclick="window.location.href='booking.html'">Book Now</button>
                     </div>
                 </div>
@@ -696,7 +833,7 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold">Email</h3>
-                                <p class="text-gray-600">reservations@luxehotel.com</p>
+                                <p class="text-gray-600">reservations@yebisafie.com</p>
                             </div>
                         </div>
                     </div>
@@ -716,7 +853,7 @@
         <div class="max-w-6xl mx-auto px-4">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3 class="font-display text-xl font-semibold mb-4">Luxe Hotel</h3>
+                    <h3 class="font-display text-xl font-semibold mb-4">Ye Bisa Fie</h3>
                     <p class="text-gray-300 mb-4">Experience luxury redefined with our exceptional accommodations and world-class service.</p>
                     <div class="flex space-x-4">
                         <a href="#" class="text-gray-300 hover:text-secondary-color">Facebook</a>
@@ -756,7 +893,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p class="text-gray-300">&copy; 2024 Luxe Hotel. All rights reserved. | Privacy Policy | Terms of Service</p>
+                <p class="text-gray-300">&copy; 2024 Ye Bisa Fie. All rights reserved. | Privacy Policy | Terms of Service</p>
             </div>
         </div>
     </footer>

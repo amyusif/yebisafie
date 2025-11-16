@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Your Stay - Luxe Hotel</title>
+    <title>Book Your Stay - Ye Bisa Fie</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -427,7 +427,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
-                    <h1 class="font-display text-2xl font-bold text-primary-color">Luxe Hotel</h1>
+                    <h1 class="font-display text-2xl font-bold text-primary-color">Ye Bisa Fie</h1>
                 </div>
                 
                 <div class="hidden md:block">
@@ -530,7 +530,7 @@
                             <div class="room-option" data-room="standard" data-price="189">
                                 <div class="room-option-header">
                                     <h3 class="font-display text-xl font-semibold">Standard Room</h3>
-                                    <div class="room-price">$189/night</div>
+                                    <div class="room-price">₵189/night</div>
                                 </div>
                                 <p class="text-gray-600 mb-3">Comfortable and elegant, perfect for business or leisure travel.</p>
                                 <ul class="text-sm text-gray-600 space-y-1">
@@ -544,7 +544,7 @@
                             <div class="room-option" data-room="deluxe" data-price="289">
                                 <div class="room-option-header">
                                     <h3 class="font-display text-xl font-semibold">Deluxe Room</h3>
-                                    <div class="room-price">$289/night</div>
+                                    <div class="room-price">₵289/night</div>
                                 </div>
                                 <p class="text-gray-600 mb-3">Spacious luxury with premium amenities and stunning city views.</p>
                                 <ul class="text-sm text-gray-600 space-y-1">
@@ -558,7 +558,7 @@
                             <div class="room-option" data-room="suite" data-price="459">
                                 <div class="room-option-header">
                                     <h3 class="font-display text-xl font-semibold">Executive Suite</h3>
-                                    <div class="room-price">$459/night</div>
+                                    <div class="room-price">₵459/night</div>
                                 </div>
                                 <p class="text-gray-600 mb-3">Separate living area with enhanced amenities for extended stays.</p>
                                 <ul class="text-sm text-gray-600 space-y-1">
@@ -572,7 +572,7 @@
                             <div class="room-option" data-room="presidential" data-price="899">
                                 <div class="room-option-header">
                                     <h3 class="font-display text-xl font-semibold">Presidential Suite</h3>
-                                    <div class="room-price">$899/night</div>
+                                    <div class="room-price">₵899/night</div>
                                 </div>
                                 <p class="text-gray-600 mb-3">Ultimate luxury with multiple rooms and personalized service.</p>
                                 <ul class="text-sm text-gray-600 space-y-1">
@@ -750,15 +750,15 @@
                         </div>
                         <div class="detail-row">
                             <span>Room Rate:</span>
-                            <span id="summary-rate">$0/night</span>
+                            <span id="summary-rate">₵0/night</span>
                         </div>
                         <div class="detail-row tax-row">
                             <span>Taxes & Fees:</span>
-                            <span id="summary-taxes">$0.00</span>
+                            <span id="summary-taxes">₵0.00</span>
                         </div>
                         <div class="detail-row total-row">
                             <span>Total:</span>
-                            <span id="summary-total">$0.00</span>
+                            <span id="summary-total">₵0.00</span>
                         </div>
                     </div>
                     
@@ -778,7 +778,7 @@
                         
                         <div class="offer-card">
                             <div class="offer-title">Spa Package</div>
-                            <p class="text-sm">Add spa treatment for only $99 (regular $150)</p>
+                            <p class="text-sm">Add spa treatment for only ₵99 (regular ₵150)</p>
                         </div>
                     </div>
                     
@@ -923,20 +923,20 @@
             document.getElementById('summary-guests').textContent = bookingData.guests;
             document.getElementById('summary-nights').textContent = bookingData.nights;
             document.getElementById('summary-room').textContent = selectedRoom ? selectedRoom.name : 'Not selected';
-            document.getElementById('summary-rate').textContent = selectedRoom ? `$${selectedRoom.price}/night` : '$0/night';
+            document.getElementById('summary-rate').textContent = selectedRoom ? `₵${selectedRoom.price}/night` : '₵0/night';
             
             if (selectedRoom && bookingData.nights > 0) {
                 const subtotal = selectedRoom.price * bookingData.nights;
                 const taxes = subtotal * 0.15;
                 const total = subtotal + taxes;
                 
-                document.getElementById('summary-taxes').textContent = `$${taxes.toFixed(2)}`;
-                document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+                document.getElementById('summary-taxes').textContent = `₵${taxes.toFixed(2)}`;
+                document.getElementById('summary-total').textContent = `₵${total.toFixed(2)}`;
                 
                 bookingData.totalPrice = total;
             } else {
-                document.getElementById('summary-taxes').textContent = '$0.00';
-                document.getElementById('summary-total').textContent = '$0.00';
+                document.getElementById('summary-taxes').textContent = '₵0.00';
+                document.getElementById('summary-total').textContent = '₵0.00';
             }
         }
         
@@ -1062,7 +1062,7 @@
                         <p><strong>Check-out:</strong> ${bookingData.checkOut}</p>
                         <p><strong>Room:</strong> ${selectedRoom.name}</p>
                         <p><strong>Guests:</strong> ${bookingData.guests}</p>
-                        <p><strong>Total:</strong> $${bookingData.totalPrice.toFixed(2)}</p>
+                        <p><strong>Total:</strong> ₵${bookingData.totalPrice.toFixed(2)}</p>
                     </div>
                     <button class="btn-primary" onclick="window.location.href='index.html'">Return Home</button>
                 </div>

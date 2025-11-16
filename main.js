@@ -202,15 +202,15 @@ class HotelWebsite {
                     </div>
                     <div class="detail-row">
                         <span>Room Rate:</span>
-                        <span>$${room.price}/night</span>
+                        <span>₵${room.price}/night</span>
                     </div>
                     <div class="detail-row tax-row">
                         <span>Taxes & Fees:</span>
-                        <span>$${taxes.toFixed(2)}</span>
+                        <span>₵${taxes.toFixed(2)}</span>
                     </div>
                     <div class="detail-row total-row">
                         <span>Total:</span>
-                        <span>$${total.toFixed(2)}</span>
+                        <span>₵${total.toFixed(2)}</span>
                     </div>
                 </div>
             `;
@@ -503,7 +503,7 @@ class HotelWebsite {
                     <p><strong>Reference Number:</strong> ${reference}</p>
                     <p><strong>Check-in:</strong> ${this.bookingData.checkIn}</p>
                     <p><strong>Check-out:</strong> ${this.bookingData.checkOut}</p>
-                    <p><strong>Total:</strong> $${this.bookingData.totalPrice.toFixed(2)}</p>
+                    <p><strong>Total:</strong> ₵${this.bookingData.totalPrice.toFixed(2)}</p>
                 </div>
                 <button class="btn-primary" onclick="this.parentElement.parentElement.remove()">Close</button>
             </div>
